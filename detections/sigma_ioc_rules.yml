@@ -1,0 +1,145 @@
+title: DNS Exfiltration via Long Subdomains to attacker-domain.xyz
+id: 550e8400-e29b-41d4-a716-446655440001
+status: experimental
+level: critical
+description: |
+    Обнаружение DNS-туннелирования: длинные поддомены (>30 символов)
+    для домена attacker-domain.xyz. Характерный признак эксфильтрации
+    данных через DNS-запросы (T1071.004) с использованием техники
+    Exfiltration Over Unencrypted Non-C2 Protocol (T1048.003).
+logsource:
+    category: dns
+detection:
+    selection:
+        query|contains: "attacker-domain.xyz"
+    long_subdomain:
+        query|re: '^[A-Za-z0-9+/=]{30,}\.attacker-domain\.xyz\.?$'
+    condition: selection and long_subdomain
+fields:
+    - query
+    - qname
+    - message
+falsepositives:
+    - Легитимные DNS-запросы с длинными именами (редко)
+tags:
+    - attack.t1071.004
+    - attack.t1048.003
+    - attack.exfiltration
+references:
+    - https://attack.mitre.org/techniques/T1071/004/
+    - https://attack.mitre.org/techniques/T1048/003/
+author: SOC Analyst
+date: 2026-06-27
+---
+title: HTTP POST Exfiltration to Known C2 IP
+id: 550e8400-e29b-41d4-a716-446655440002
+status: experimental
+level: critical
+description: |
+    Обнаружение эксфильтрации данных по HTTP POST на известный
+    вредоносный IP 91.243.85.117 с большим объёмом тела запроса.
+    Соответствует технике T1041 (Exfiltration Over C2 Channel)
+    / T1048.003 (Exfiltration Over Unencrypted Non-C2 Protocol).
+logsource:
+    category: firewall
+detection:
+    selection_dst_ip:
+        dst_ip: "91.243.85.117"
+    selection_method:
+        http_method: "POST"
+    body_size:
+        http_body_size|gte: 5000
+    condition: selection_dst_ip and selection_method and body_size
+fields:
+    - src_ip
+    - dst_ip
+    - http_method
+    - http_body_size
+    - bytes_out
+falsepositives:
+    - Крайне маловероятно — IP из threat intelligence
+tags:
+    - attack.t1041
+    - attack.t1048.003
+references:
+    - https://attack.mitre.org/techniques/T1041/
+    - https://attack.mitre.org/techniques/T1048/003/
+author: SOC Analyst
+date: 2026-06-27
+---
+title: Cobalt Strike Beacon Default User-Agent
+id: 550e8400-e29b-41d4-a716-446655440003
+status: experimental
+level: critical
+description: |
+    Обнаружение Cobalt Strike beacon по дефолтному User-Agent
+    "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)".
+    Строка соответствует настройкам Cobalt Strike по умолчанию и
+    характерна для скомпрометированных хостов, осуществляющих
+    beacon-коммуникацию (T1071.001) с возможным туннелированием
+    через прокси (T1090).
+logsource:
+    category: proxy
+detection:
+    selection_ua:
+        c-useragent|contains: "MSIE 9.0; Windows NT 6.1"
+    selection_full:
+        c-useragent|contains: "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)"
+    condition: selection_ua or selection_full
+fields:
+    - c-useragent
+    - c-ip
+    - s-ip
+    - dst_ip
+    - cs-uri-stem
+falsepositives:
+    - Очень редко: устаревшие корпоративные приложения с дефолтным IE9 UA
+tags:
+    - attack.t1071.001
+    - attack.t1090
+    - attack.command_and_control
+references:
+    - https://attack.mitre.org/techniques/T1071/001/
+    - https://attack.mitre.org/techniques/T1090/
+author: SOC Analyst
+date: 2026-06-27
+---
+title: Internal SMB Port Scan from Single Source
+id: 550e8400-e29b-41d4-a716-446655440004
+status: experimental
+level: high
+description: |
+    Обнаружение внутреннего SMB-сканирования (port scan): более 30
+    уникальных назначений на порты 139/445 за 1 минуту с одного
+    источника 192.168.1.100. Соответствует технике T1046 (Network
+    Service Discovery) на этапе разведки/латерального перемещения.
+logsource:
+    category: firewall
+detection:
+    selection_ports:
+        dst_port:
+            - 139
+            - 445
+    selection_flags:
+        tcp_flags: "S"
+    selection_src:
+        src_ip: "192.168.1.100"
+    timeframe: 1m
+    condition: selection_ports and selection_flags and selection_src
+    aggregation: unique_count(dst_ip) > 30
+fields:
+    - src_ip
+    - dst_ip
+    - dst_port
+    - tcp_flags
+falsepositives:
+    - Легитимные администраторские сканеры (Nessus, Qualys)
+    - Сканирование резервного копирования
+tags:
+    - attack.t1046
+    - attack.discovery
+    - attack.reconnaissance
+references:
+    - https://attack.mitre.org/techniques/T1046/
+author: SOC Analyst
+date: 2026-06-27

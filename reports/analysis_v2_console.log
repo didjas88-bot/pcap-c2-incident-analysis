@@ -1,0 +1,173 @@
+Загружено 144 пакетов из C:\Users\nurla\infected_capture.pcap
+Временной диапазон: 2025-01-01 07:00:05 -> 2025-01-01 07:12:55.135904
+
+======================================================================
+PHASE 1: analyzing-network-packets-with-scapy
+======================================================================
+
+[Protocol Hierarchy]
+  Ether         144 пакетов
+  IP            144 пакетов
+  TCP           111 пакетов
+  UDP            33 пакетов
+  DNS            33 пакетов
+  Raw            23 пакетов
+
+[Top-5 источников]
+  192.168.1.100         106 пакетов
+  185.220.101.42         20 пакетов
+  8.8.8.8                 9 пакетов
+  192.168.1.6             1 пакетов
+  192.168.1.25            1 пакетов
+
+[Top-5 назначений]
+  192.168.1.100          38 пакетов
+  8.8.8.8                24 пакетов
+  185.220.101.42         20 пакетов
+  192.168.1.20            2 пакетов
+  192.168.1.12            2 пакетов
+
+======================================================================
+PHASE 2: detecting-ransomware-precursors-in-network
+======================================================================
+
+[Suricata-rule эквивалент]
+  flags:S; threshold:type both, track by_src, count 100, seconds 10
+  Применено: count=60 connections, window=770.1s
+  Rate: 4.7 уникальных целей/мин — СУЩЕСТВЕННО > нормы
+
+[ВЫВОДЫ]
+  Уникальных (src,dst,port): 60
+  Скомпрометированный хост просканировал: 30 хостов
+  Kill chain phase: RECONNAISSANCE -> LATERAL MOVEMENT (precursor)
+  Confidence: HIGH — это прекурсор ransomware-атаки
+  Recommended response: 30 minutes (per IR triage matrix)
+
+======================================================================
+PHASE 3: hunting-for-beaconing-with-frequency-analysis
+======================================================================
+
+[Beacon candidate: 185.220.101.42:443]
+  Connection count: 10
+  Average interval: 59.6 sec
+  StdDev: 2.8 sec
+  CV (coefficient of variation): 0.0475
+  Min/Max interval: 55.6 / 64.3 sec
+  RITA Score interpretation: CV<0.20 = strong periodicity
+  [!!!] CONFIRMED BEACON — periodic, low CV
+
+[Hunt ID: TH-BEACON-20260627-001]
+  Source IP: 192.168.1.100
+  Destination: 185.220.101.42:443
+  Protocol: HTTPS/443
+  Beacon Interval: 59.6 sec
+  Jitter Estimate: 4.8%
+  CV: 0.0475
+  Connection Count: 10
+  Risk Score: 95/100 (Cobalt Strike default profile)
+  Risk Level: CRITICAL
+  Indicators: low CV, suspicious port 443, regular interval
+
+======================================================================
+PHASE 4: analyzing-dns-logs-for-exfiltration
+======================================================================
+
+[DNS Analysis]
+  Всего DNS-запросов: 33
+  Уникальных имён: 15
+  Подозрительных (len>30 OR entropy>3.5): 14
+  Registered domain: exfil.attacker-domain.xyz
+  Avg subdomain length: 33.0 chars
+  Avg entropy: 4.07 (threshold: 3.5)
+  Total encoded bytes (subdomains): 462
+  Estimated decoded data: ~346 bytes (0.34 KB)
+
+[Exfiltration Volume Estimate]
+  Duration: 770 sec (0.21 hours)
+  Rate: 0.00 kbps
+  Suspicion: LOW-MEDIUM — 14 suspicious queries (sandbox test)
+
+======================================================================
+PHASE 5: hunting-for-data-exfiltration-indicators
+======================================================================
+
+[HTTP POST Analysis]
+  POST requests: 1
+
+  POST #1:
+    Destination: 91.243.85.117:8080
+    Method: POST /upload.php HTTP/1.1
+    Content-Length declared: 22668
+    Body bytes captured: 1346
+    [!] LARGE POST — exfiltration indicator (T1041)
+
+  [Hunt ID: TH-EXFIL-20260627-001]
+    Exfiltration Channel: HTTP
+    Source: 192.168.1.100
+    Destination: 91.243.85.117
+    Data Volume: 22668 bytes
+    Protocol: HTTP
+    Risk Level: CRITICAL (T1041 confirmed)
+
+======================================================================
+PHASE 6: mapping-mitre-attack-techniques
+======================================================================
+
+[Kill Chain Reconstruction]
+  Discovery                 | T1046          | Network Service Discovery
+                            |                | -> SMB scan 30 хостов
+  Command and Control       | T1071.001      | Application Layer Protocol: Web
+                            |                | -> Beacon каждые 60 сек на 185.220.101.42:443
+  Command and Control       | T1071.004      | Application Layer Protocol: DNS
+                            |                | -> DNS tunnel через exfil.attacker-domain.xyz
+  Exfiltration              | T1041          | Exfiltration Over C2 Channel
+                            |                | -> HTTP POST 1346 байт на 91.243.85.117:8080
+  Exfiltration              | T1048.003      | Exfiltration Over Unencrypted Non-C2 Protocol
+                            |                | -> DNS как канал эксафильтрации
+
+[+] ATT&CK Navigator layer: C:\Users\nurla\attack_navigator_layer.json
+    Импорт: https://mitre-attack.github.io/attack-navigator/ -> Open Existing Layer
+
+======================================================================
+PHASE 7: triaging-security-incident-with-ir-playbook
+======================================================================
+
+[Severity Calculation]
+  Asset criticality (workstation): +2
+  Data sensitivity (credentials): +2
+  Scope (single system): +2
+  Threat status (ACTIVE exfil): +4
+  Total: 10/16
+  Severity: HIGH — P2
+
+[IR Playbook Actions]
+  - P1 (15 min): Isolate 192.168.1.100 from network via NAC/EDR
+  - P1 (15 min): Trigger on-call IR team via PagerDuty
+  - P1 (30 min): Reset all credentials used from 192.168.1.100
+  - P1 (1 hour): Memory dump + disk image of compromised host
+  - P2 (2 hours): Search all hosts in subnet for IOC (185.220.101.42, 91.243.85.117)
+  - P2 (4 hours): Block C2 IPs at perimeter firewall
+  - P2 (8 hours): Deploy Sigma rules to SIEM (4 rules)
+  - P3 (24 hours): Network-wide EDR scan for persistence mechanisms
+  - P3 (48 hours): Threat hunt for similar TTPs across environment
+  - P4 (1 week): Post-incident review, update runbooks, lessons learned
+
+======================================================================
+PHASE 8: Sigma detection rules generation
+======================================================================
+  [Pending] sigma_ioc_rules.yml — see output files
+  [Pending] dns_exfil_decoded.txt — see output files
+
+======================================================================
+ИНЦИДЕНТ: IR-2026-0627-PCAP-001
+======================================================================
+  Severity: HIGH — P2
+  Affected hosts: 192.168.1.100 (1)
+  Compromised data: credentials, AWS keys, internal paths
+  External C2: 185.220.101.42:443, 91.243.85.117:8080
+  DNS tunnel: exfil.attacker-domain.xyz (8 subdomains)
+  Estimated exfil volume: ~346 bytes via DNS + 1346 bytes via HTTP
+
+======================================================================
+Analysis complete. 7 phases covered.
+======================================================================

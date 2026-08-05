@@ -1,0 +1,519 @@
+{
+  "type": "bundle",
+  "id": "bundle--20260627171550",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c4b7c0e5-7e3a-4d2a-9c4e-1a2b3c4d5e6f",
+      "created": "2026-06-27T17:15:50.035680Z",
+      "modified": "2026-06-27T17:15:50.035686Z",
+      "name": "Scapy Threat Analyzer",
+      "identity_class": "system"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-000",
+      "created": "2026-06-27T17:15:50.035696Z",
+      "modified": "2026-06-27T17:15:50.035697Z",
+      "name": "Malicious IPv4 185.220.101.42",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.220.101.42']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035699Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-001",
+      "created": "2026-06-27T17:15:50.035704Z",
+      "modified": "2026-06-27T17:15:50.035706Z",
+      "name": "Malicious IPv4 192.168.1.10",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.10']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035708Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-002",
+      "created": "2026-06-27T17:15:50.035718Z",
+      "modified": "2026-06-27T17:15:50.035719Z",
+      "name": "Malicious IPv4 192.168.1.100",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.100']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035721Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-003",
+      "created": "2026-06-27T17:15:50.035723Z",
+      "modified": "2026-06-27T17:15:50.035724Z",
+      "name": "Malicious IPv4 192.168.1.11",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.11']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035726Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-004",
+      "created": "2026-06-27T17:15:50.035728Z",
+      "modified": "2026-06-27T17:15:50.035729Z",
+      "name": "Malicious IPv4 192.168.1.12",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.12']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035730Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-005",
+      "created": "2026-06-27T17:15:50.035732Z",
+      "modified": "2026-06-27T17:15:50.035734Z",
+      "name": "Malicious IPv4 192.168.1.13",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.13']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035735Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-006",
+      "created": "2026-06-27T17:15:50.035737Z",
+      "modified": "2026-06-27T17:15:50.035738Z",
+      "name": "Malicious IPv4 192.168.1.14",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.14']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035739Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-007",
+      "created": "2026-06-27T17:15:50.035741Z",
+      "modified": "2026-06-27T17:15:50.035743Z",
+      "name": "Malicious IPv4 192.168.1.15",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.15']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035744Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-008",
+      "created": "2026-06-27T17:15:50.035746Z",
+      "modified": "2026-06-27T17:15:50.035747Z",
+      "name": "Malicious IPv4 192.168.1.16",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.16']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035749Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-009",
+      "created": "2026-06-27T17:15:50.035751Z",
+      "modified": "2026-06-27T17:15:50.035752Z",
+      "name": "Malicious IPv4 192.168.1.17",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.17']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035753Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-010",
+      "created": "2026-06-27T17:15:50.035755Z",
+      "modified": "2026-06-27T17:15:50.035757Z",
+      "name": "Malicious IPv4 192.168.1.18",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.18']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035758Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-011",
+      "created": "2026-06-27T17:15:50.035760Z",
+      "modified": "2026-06-27T17:15:50.035761Z",
+      "name": "Malicious IPv4 192.168.1.19",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.19']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035763Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-012",
+      "created": "2026-06-27T17:15:50.035765Z",
+      "modified": "2026-06-27T17:15:50.035766Z",
+      "name": "Malicious IPv4 192.168.1.2",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.2']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035767Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-013",
+      "created": "2026-06-27T17:15:50.035769Z",
+      "modified": "2026-06-27T17:15:50.035770Z",
+      "name": "Malicious IPv4 192.168.1.20",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.20']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035772Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-014",
+      "created": "2026-06-27T17:15:50.035774Z",
+      "modified": "2026-06-27T17:15:50.035775Z",
+      "name": "Malicious IPv4 192.168.1.21",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.21']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035776Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-015",
+      "created": "2026-06-27T17:15:50.035778Z",
+      "modified": "2026-06-27T17:15:50.035779Z",
+      "name": "Malicious IPv4 192.168.1.22",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.22']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035781Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-016",
+      "created": "2026-06-27T17:15:50.035783Z",
+      "modified": "2026-06-27T17:15:50.035784Z",
+      "name": "Malicious IPv4 192.168.1.23",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.23']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035785Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-017",
+      "created": "2026-06-27T17:15:50.035787Z",
+      "modified": "2026-06-27T17:15:50.035788Z",
+      "name": "Malicious IPv4 192.168.1.24",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035789Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-018",
+      "created": "2026-06-27T17:15:50.035792Z",
+      "modified": "2026-06-27T17:15:50.035793Z",
+      "name": "Malicious IPv4 192.168.1.25",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.25']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035794Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-019",
+      "created": "2026-06-27T17:15:50.035796Z",
+      "modified": "2026-06-27T17:15:50.035797Z",
+      "name": "Malicious IPv4 192.168.1.26",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.26']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035798Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-020",
+      "created": "2026-06-27T17:15:50.035800Z",
+      "modified": "2026-06-27T17:15:50.035802Z",
+      "name": "Malicious IPv4 192.168.1.27",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.27']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035803Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-021",
+      "created": "2026-06-27T17:15:50.035805Z",
+      "modified": "2026-06-27T17:15:50.035806Z",
+      "name": "Malicious IPv4 192.168.1.28",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.28']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035808Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-022",
+      "created": "2026-06-27T17:15:50.035812Z",
+      "modified": "2026-06-27T17:15:50.035813Z",
+      "name": "Malicious IPv4 192.168.1.29",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.29']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035815Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-023",
+      "created": "2026-06-27T17:15:50.035817Z",
+      "modified": "2026-06-27T17:15:50.035818Z",
+      "name": "Malicious IPv4 192.168.1.3",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.3']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035819Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-024",
+      "created": "2026-06-27T17:15:50.035821Z",
+      "modified": "2026-06-27T17:15:50.035822Z",
+      "name": "Malicious IPv4 192.168.1.30",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.30']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035824Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-025",
+      "created": "2026-06-27T17:15:50.035826Z",
+      "modified": "2026-06-27T17:15:50.035827Z",
+      "name": "Malicious IPv4 192.168.1.4",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.4']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035828Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-026",
+      "created": "2026-06-27T17:15:50.035830Z",
+      "modified": "2026-06-27T17:15:50.035832Z",
+      "name": "Malicious IPv4 192.168.1.5",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.5']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035833Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-027",
+      "created": "2026-06-27T17:15:50.035835Z",
+      "modified": "2026-06-27T17:15:50.035836Z",
+      "name": "Malicious IPv4 192.168.1.6",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.6']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035837Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-028",
+      "created": "2026-06-27T17:15:50.035839Z",
+      "modified": "2026-06-27T17:15:50.035841Z",
+      "name": "Malicious IPv4 192.168.1.7",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.7']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035842Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-029",
+      "created": "2026-06-27T17:15:50.035844Z",
+      "modified": "2026-06-27T17:15:50.035845Z",
+      "name": "Malicious IPv4 192.168.1.8",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.8']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035847Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-030",
+      "created": "2026-06-27T17:15:50.035849Z",
+      "modified": "2026-06-27T17:15:50.035850Z",
+      "name": "Malicious IPv4 192.168.1.9",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '192.168.1.9']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035851Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ipv4-031",
+      "created": "2026-06-27T17:15:50.035853Z",
+      "modified": "2026-06-27T17:15:50.035854Z",
+      "name": "Malicious IPv4 91.243.85.117",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '91.243.85.117']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035856Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--domain-000",
+      "created": "2026-06-27T17:15:50.035859Z",
+      "modified": "2026-06-27T17:15:50.035861Z",
+      "name": "Malicious domain exfil.attacker-domain.xyz",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'exfil.attacker-domain.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035863Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ua-000",
+      "created": "2026-06-27T17:15:50.035866Z",
+      "modified": "2026-06-27T17:15:50.035867Z",
+      "name": "Suspicious User-Agent Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_value MATCHES '\\\\r\\\\nUser-Agent: Mozilla/5\\.0\\ \\(Windows\\ NT\\ 10\\.0;\\ Win64;\\ x64\\)\\ AppleWebKit/537\\.36.']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035875Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ua-001",
+      "created": "2026-06-27T17:15:50.035878Z",
+      "modified": "2026-06-27T17:15:50.035880Z",
+      "name": "Suspicious User-Agent Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_value MATCHES '\\\\r\\\\nUser-Agent: Mozilla/5\\.0\\ \\(compatible;\\ MSIE\\ 9\\.0;\\ Windows\\ NT\\ 6\\.1;\\ Trident/5\\.0\\).']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035885Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ua-002",
+      "created": "2026-06-27T17:15:50.035887Z",
+      "modified": "2026-06-27T17:15:50.035889Z",
+      "name": "Suspicious User-Agent python-requests/2.31.0",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_value MATCHES '\\\\r\\\\nUser-Agent: python\\-requests/2\\.31\\.0.']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-27T17:15:50.035891Z"
+    }
+  ]
+}

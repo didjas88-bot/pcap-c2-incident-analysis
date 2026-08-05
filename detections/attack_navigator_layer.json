@@ -1,0 +1,73 @@
+{
+  "name": "SOC Detection Coverage — practic1 (2026-06-27)",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Coverage map for infected_capture.pcap — все 5 техник DETECTED (score=100)",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "sorting": 0,
+  "viewMode": 0,
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1046",
+      "score": 100,
+      "comment": "Network Service Discovery — detected via Sigma rule"
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 100,
+      "comment": "Application Layer Protocol: Web — detected via Sigma rule"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "score": 100,
+      "comment": "Application Layer Protocol: DNS — detected via Sigma rule"
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 100,
+      "comment": "Exfiltration Over C2 Channel — detected via Sigma rule"
+    },
+    {
+      "techniqueID": "T1048.003",
+      "score": 100,
+      "comment": "Exfiltration Over Unencrypted Non-C2 Protocol — detected via Sigma rule"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ff6666",
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Detected (Sigma rule)",
+      "color": "#8ec843"
+    },
+    {
+      "label": "Logged only",
+      "color": "#ffe766"
+    },
+    {
+      "label": "Blind spot",
+      "color": "#ff6666"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd"
+}
